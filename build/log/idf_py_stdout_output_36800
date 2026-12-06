@@ -1,0 +1,87 @@
+Command: ninja flash
+[1/10] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\Documents\aiio\build\bootloader\esp-idf\esptool_py && C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Scripts\python.exe C:/Users/godef/esp/esp-idf-v5.5.6/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/godef/Documents/aiio/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5960 bytes. 0x26a0 bytes (30%) free.
+[2/10] No install step for 'bootloader'
+[3/10] Completed 'bootloader'
+[4/10] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/apps/settings_tests.c.obj
+[5/10] Linking C static library esp-idf\main\libmain.a
+[6/10] Generating esp-idf/esp_system/ld/sections.ld
+[7/10] Linking CXX executable aiio_os.elf
+[8/10] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32c6 image...
+Merged 4 ELF sections
+Successfully created esp32c6 image.
+Generated C:/Users/godef/Documents/aiio/build/aiio_os.bin
+[9/10] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\Documents\aiio\build\esp-idf\esptool_py && C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Scripts\python.exe C:/Users/godef/esp/esp-idf-v5.5.6/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/godef/Documents/aiio/build/partition_table/partition-table.bin C:/Users/godef/Documents/aiio/build/aiio_os.bin"
+aiio_os.bin binary size 0xf7890 bytes. Smallest app partition is 0x800000 bytes. 0x708770 bytes (88%) free.
+[9/10] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\esp\esp-idf-v5.5.6\components\esptool_py && C:\Users\godef\.espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/Users/godef/esp/esp-idf-v5.5.6 -D SERIAL_TOOL=C:/Users/godef/.espressif/python_env/idf5.5_py3.13_env/Scripts/python.exe;;C:/Users/godef/esp/esp-idf-v5.5.6/components/esptool_py/esptool/esptool.py;--chip;esp32c6 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/Users/godef/Documents/aiio/build -P C:/Users/godef/esp/esp-idf-v5.5.6/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32c6 -p COM6 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 aiio_os.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.14.0
+Serial port COM6
+Connecting...
+Chip is ESP32-C6 (QFN40) (revision v0.2)
+Features: Wi-Fi 6, BT 5 (LE), IEEE802.15.4, Single Core + LP Core, 160MHz, Unknown Embedded Flash
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: d4:05:92:ff:fe:b6:f3:04
+BASE MAC: d4:05:92:b6:f3:04
+MAC_EXT: ff:fe
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x00107fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 22880 bytes to 14326...
+Writing at 0x00000000... (100 %)
+Wrote 22880 bytes (14326 compressed) at 0x00000000 in 0.3 seconds (effective 584.8 kbit/s)...
+Hash of data verified.
+Compressed 1013904 bytes to 535654...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001c063... (6 %)
+Writing at 0x00030b95... (9 %)
+Writing at 0x0003fe59... (12 %)
+Writing at 0x0004ecfe... (15 %)
+Writing at 0x0005a636... (18 %)
+Writing at 0x000638da... (21 %)
+Writing at 0x0006b1e0... (24 %)
+Writing at 0x000710dd... (27 %)
+Writing at 0x00077525... (30 %)
+Writing at 0x0007dedd... (33 %)
+Writing at 0x00084153... (36 %)
+Writing at 0x000899fc... (39 %)
+Writing at 0x0008ff3a... (42 %)
+Writing at 0x00095ef3... (45 %)
+Writing at 0x0009b654... (48 %)
+Writing at 0x000a0b7b... (51 %)
+Writing at 0x000a63f4... (54 %)
+Writing at 0x000ad041... (57 %)
+Writing at 0x000b24d0... (60 %)
+Writing at 0x000b7add... (63 %)
+Writing at 0x000bd100... (66 %)
+Writing at 0x000c220d... (69 %)
+Writing at 0x000c8114... (72 %)
+Writing at 0x000cdec2... (75 %)
+Writing at 0x000d49d7... (78 %)
+Writing at 0x000db182... (81 %)
+Writing at 0x000e1c9c... (84 %)
+Writing at 0x000e9210... (87 %)
+Writing at 0x000ef89a... (90 %)
+Writing at 0x000f5c35... (93 %)
+Writing at 0x000fc574... (96 %)
+Writing at 0x00102951... (100 %)
+Wrote 1013904 bytes (535654 compressed) at 0x00010000 in 6.9 seconds (effective 1176.7 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 105...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.1 seconds (effective 233.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

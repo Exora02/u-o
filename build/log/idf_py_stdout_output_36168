@@ -1,0 +1,18 @@
+Command: ninja all
+[1/11] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\Documents\aiio\build\bootloader\esp-idf\esptool_py && C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Scripts\python.exe C:/Users/godef/esp/esp-idf-v5.5.6/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/godef/Documents/aiio/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5960 bytes. 0x26a0 bytes (30%) free.
+[2/11] No install step for 'bootloader'
+[3/11] Completed 'bootloader'
+[4/11] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/bsp/sdcard.c.obj
+[5/11] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/bsp/audio.c.obj
+[6/11] Linking C static library esp-idf\main\libmain.a
+[7/11] Generating esp-idf/esp_system/ld/sections.ld
+[8/11] Building C object CMakeFiles/aiio_os.elf.dir/project_elf_src_esp32c6.c.obj
+[9/11] Linking CXX executable aiio_os.elf
+FAILED: aiio_os.elf 
+C:\WINDOWS\system32\cmd.exe /C "cd . && C:\Users\godef\.espressif\tools\riscv32-esp-elf\esp-14.2.0_20260121\riscv32-esp-elf\bin\riscv32-esp-elf-g++.exe @"C:/Users/godef/Documents/aiio/build/toolchain/cxxflags" @"C:/Users/godef/Documents/aiio/build/toolchain/ldflags"   -Wl,--cref -Wl,--defsym=IDF_TARGET_ESP32C6=0 -Wl,--Map=C:/Users/godef/Documents/aiio/build/aiio_os.map -Wl,--no-warn-rwx-segments -Wl,--orphan-handling=warn -fno-lto -Wl,--gc-sections -Wl,--warn-common -T rom.api.ld -T esp32c6.peripherals.ld -T esp32c6.rom.ld -T esp32c6.rom.api.ld -T esp32c6.rom.rvfp.ld -T esp32c6.rom.wdt.ld -T esp32c6.rom.systimer.ld -T esp32c6.rom.version.ld -T esp32c6.rom.phy.ld -T esp32c6.rom.coexist.ld -T esp32c6.rom.net80211.ld -T esp32c6.rom.pp.ld -T esp32c6.rom.libc.ld -T esp32c6.rom.newlib.ld -T esp32c6.rom.newlib-normal.ld -T esp32c6.rom.heap.ld -T memory.ld -T sections.ld @CMakeFiles\aiio_os.elf.rsp -o aiio_os.elf && cd ."
+C:/Users/godef/.espressif/tools/riscv32-esp-elf/esp-14.2.0_20260121/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/14.2.0/../../../../riscv32-esp-elf/bin/ld.exe: esp-idf/main/libmain.a(pmu.c.obj): in function `pmu_init':
+C:/Users/godef/Documents/aiio/main/bsp/pmu.c:19: multiple definition of `pmu_init'; esp-idf/esp_hw_support/libesp_hw_support.a(pmu_init.c.obj):C:/Users/godef/esp/esp-idf-v5.5.6/components/esp_hw_support/port/esp32c6/pmu_init.c:218: first defined here
+collect2.exe: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.

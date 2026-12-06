@@ -1,0 +1,66 @@
+Command: ninja flash
+[1/10] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\Documents\aiio\build\bootloader\esp-idf\esptool_py && C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Scripts\python.exe C:/Users/godef/esp/esp-idf-v5.5.6/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/godef/Documents/aiio/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5960 bytes. 0x26a0 bytes (30%) free.
+[2/10] No install step for 'bootloader'
+[3/10] Completed 'bootloader'
+[4/10] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/bsp/buttons.c.obj
+[5/10] Linking C static library esp-idf\main\libmain.a
+[6/10] Generating esp-idf/esp_system/ld/sections.ld
+[7/10] Linking CXX executable aiio_os.elf
+[8/10] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32c6 image...
+Merged 5 ELF sections
+Successfully created esp32c6 image.
+Generated C:/Users/godef/Documents/aiio/build/aiio_os.bin
+[9/10] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\Documents\aiio\build\esp-idf\esptool_py && C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Scripts\python.exe C:/Users/godef/esp/esp-idf-v5.5.6/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/godef/Documents/aiio/build/partition_table/partition-table.bin C:/Users/godef/Documents/aiio/build/aiio_os.bin"
+aiio_os.bin binary size 0xf7510 bytes. Smallest app partition is 0x800000 bytes. 0x708af0 bytes (88%) free.
+[9/10] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\esp\esp-idf-v5.5.6\components\esptool_py && C:\Users\godef\.espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/Users/godef/esp/esp-idf-v5.5.6 -D SERIAL_TOOL=C:/Users/godef/.espressif/python_env/idf5.5_py3.13_env/Scripts/python.exe;;C:/Users/godef/esp/esp-idf-v5.5.6/components/esptool_py/esptool/esptool.py;--chip;esp32c6 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/Users/godef/Documents/aiio/build -P C:/Users/godef/esp/esp-idf-v5.5.6/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32c6 -p COM6 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 aiio_os.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.14.0
+Serial port COM6
+Connecting...
+Chip is ESP32-C6 (QFN40) (revision v0.2)
+Features: Wi-Fi 6, BT 5 (LE), IEEE802.15.4, Single Core + LP Core, 160MHz, Unknown Embedded Flash
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: d4:05:92:ff:fe:b6:f3:04
+BASE MAC: d4:05:92:b6:f3:04
+MAC_EXT: ff:fe
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Traceback (most recent call last):
+  File "C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Lib\site-packages\esptool\__init__.py", line 1377, in _main
+    main()
+    ~~~~^^
+  File "C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Lib\site-packages\esptool\__init__.py", line 1039, in main
+    esp.flash_set_parameters(flash_size_bytes(flash_size))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Lib\site-packages\esptool\loader.py", line 1471, in flash_set_parameters
+    self.check_command(
+    ~~~~~~~~~~~~~~~~~~^
+        "set SPI params",
+        ^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Lib\site-packages\esptool\loader.py", line 558, in check_command
+    val, data = self.command(op, data, chk, timeout=timeout)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Lib\site-packages\esptool\loader.py", line 488, in command
+    p = self.read()
+  File "C:\Users\godef\.espressif\python_env\idf5.5_py3.13_env\Lib\site-packages\esptool\loader.py", line 421, in read
+    return next(self._slip_reader)
+StopIteration
+
+A fatal error occurred: The chip stopped responding.
+FAILED: CMakeFiles/flash C:/Users/godef/Documents/aiio/build/CMakeFiles/flash 
+C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\godef\esp\esp-idf-v5.5.6\components\esptool_py && C:\Users\godef\.espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/Users/godef/esp/esp-idf-v5.5.6 -D SERIAL_TOOL=C:/Users/godef/.espressif/python_env/idf5.5_py3.13_env/Scripts/python.exe;;C:/Users/godef/esp/esp-idf-v5.5.6/components/esptool_py/esptool/esptool.py;--chip;esp32c6 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/Users/godef/Documents/aiio/build -P C:/Users/godef/esp/esp-idf-v5.5.6/components/esptool_py/run_serial_tool.cmake"
+ninja: build stopped: subcommand failed.
