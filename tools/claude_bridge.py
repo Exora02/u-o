@@ -1838,6 +1838,27 @@ def autostart_path():
     return os.path.expanduser("~/.config/autostart/aiio-bridge.desktop")
 
 
+def ydotool_hint():
+    """Wayland: the microphone button holds Space through ydotool, whose daemon runs as root."""
+    if IS_WIN or IS_MAC or not os.environ.get("WAYLAND_DISPLAY"):
+        return
+    sock = os.environ.get("YDOTOOL_SOCKET") or os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), ".ydotool_socket")
+    if shutil.which("ydotool") and os.path.exists(sock):
+        print("  Wayland: ydotool is ready for the microphone button")
+        return
+    print("  Wayland: the microphone button needs ydotool (version 1.x) and its daemon, ydotoold.")
+    if not shutil.which("ydotool"):
+        print("    install the ydotool package, then run install again")
+        return
+    uid, gid = os.getuid(), os.getgid()
+    print("    ydotoold must run as root with a socket you own. With the systemd unit of the package:")
+    print("      sudo mkdir -p /etc/systemd/system/ydotool.service.d")
+    print("      printf '[Unit]\\nStartLimitIntervalSec=0\\n[Service]\\nExecStart=\\n"
+          f"ExecStart={shutil.which('ydotoold') or '/usr/bin/ydotoold'} -p {sock} -o {uid}:{gid}\\nRestartSec=2\\n' "
+          "| sudo tee /etc/systemd/system/ydotool.service.d/user-socket.conf")
+    print("      sudo systemctl daemon-reload && sudo systemctl enable --now ydotool")
+
+
 def install(args):
     d = load_settings()
     strip_ours(d)
@@ -1868,6 +1889,7 @@ def install(args):
                 f.write("[Desktop Entry]\nType=Application\nName=aiio bridge\n"
                         f"Exec={sys.executable} {os.path.abspath(__file__)}\nX-GNOME-Autostart-enabled=true\n")
         print(f"  the bridge starts at login: {p}")
+    ydotool_hint()
     print("Restart open Claude Code sessions so they pick up the hooks.")
     return 0
 
