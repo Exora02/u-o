@@ -397,6 +397,15 @@ class Desktop:
     def _x(self, *args):
         subprocess.run(["xdotool", *args], timeout=3, capture_output=True)
 
+    # ------------------------------------------------------------- Wayland (ydotool)
+    # Wayland lets no client find or focus other windows, so keys go to the focused one.
+    # ydotool needs its daemon (ydotoold) running with a socket the user can reach.
+    def _ydo(self):
+        return not IS_WIN and not IS_MAC and bool(os.environ.get("WAYLAND_DISPLAY")) and bool(shutil.which("ydotool"))
+
+    def _y(self, *args):
+        subprocess.run(["ydotool", *args], timeout=3, capture_output=True)
+
     # ------------------------------------------------------------- actions
     def interrupt_all(self):
         """Esc to every Claude window (interrupts the current turn), then give focus back."""
@@ -440,6 +449,8 @@ class Desktop:
                 target = wins[0][1]
             if not target or not self.focus(target):
                 return False
+        elif self._ydo():
+            target = None    # the focused window
         else:
             wins = self.claude_windows()
             if not wins:
@@ -453,18 +464,23 @@ class Desktop:
 
     def _hold(self, target, stop):
         t0 = time.time()
+        ydo = not IS_WIN and self._ydo()
+        if ydo:
+            self._y("key", "57:1")    # KEY_SPACE down; the Wayland client repeats a held key itself
         try:
             while not stop.is_set() and time.time() - t0 < 120:
                 if IS_WIN:
                     if self.foreground() != target:
                         break        # the user switched windows: let go
                     self.key(0x20)  # repeated key-down = what a held key sends
-                else:
+                elif not ydo:
                     self._x("keydown", "space")
                 stop.wait(0.033)
         finally:
             if IS_WIN:
                 self.key(0x20, up=True)
+            elif ydo:
+                self._y("key", "57:0")
             else:
                 self._x("keyup", "space")
             stop.set()
